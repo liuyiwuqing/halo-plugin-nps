@@ -25,7 +25,7 @@
 - `register_nps_user` / `login_nps_user` 具有外部副作用（访问 NPS 服务、写扩展），标注为写操作（`readOnlyHint=false, idempotentHint=false`）；NPS 业务失败（`status != 0`）不视为工具错误，原样返回 `status/msg/data`。
 - NPS 服务返回 `ServerResponse`：优先识别 `EntityResponse.entity()` 为 `NpsResults`；否则通过 `MockServerWebExchange` + 默认 JSON 编解码器物化响应体后解析为 `NpsResults`；空响应 → `INTERNAL`。
 - 密码仅作为输入传递，业务成功时不会回显在输出中。
-- 错误映射沿用 `McpToolSupport`：参数非法 → `INVALID_ARGUMENT`，异常 → `INTERNAL` 且不泄漏异常正文；权限由 MCP Server 统一控制。
+- 错误码：参数非法 → `INVALID_ARGUMENT`，资源不存在 → `NOT_FOUND`，冲突 → `CONFLICT`，授权失败 → `FORBIDDEN`，内部 4.5 秒超时 → `TOOL_TIMEOUT`，其余异常 → `INTERNAL` 且不泄漏异常正文；权限由 MCP Server 统一控制。
 
 ## 验证
 
