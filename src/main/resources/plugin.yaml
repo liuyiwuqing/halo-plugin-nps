@@ -6,9 +6,11 @@ spec:
   enabled: true
   version: 1.2.1
   requires: ">=2.4.0"
+  pluginDependencies:
+    "mcp-server?": ">=1.5.0 & <2.0.0"
   author:
-    name: lywq
-    website: https://lywq.muyin.site
+    name: Lywq
+    website: https://blog.muyin.site
   logo: logo.svg
   configMapName: plugin-nps-config
   settingName: plugin-nps-settings
